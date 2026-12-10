@@ -7,6 +7,7 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [user, setUser] = useState(null);
+  const [recovery, setRecovery] = useState(false);
 
   async function login(e) {
     e.preventDefault();
@@ -35,7 +36,30 @@ export default function App() {
       password
     });
 
-    setMessage(error ? error.message : 'Cadastro realizado! Verifique seu e-mail.');
+    setMessage(
+      error ? error.message : 'Cadastro realizado! Verifique seu e-mail.'
+    );
+  }
+
+  async function recuperarSenha(e) {
+    e.preventDefault();
+
+    if (!email) {
+      setMessage('Digite seu e-mail primeiro.');
+      return;
+    }
+
+    setMessage('Enviando link de recuperação...');
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
+
+    setMessage(
+      error
+        ? error.message
+        : 'Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha.'
+    );
   }
 
   async function sair() {
@@ -63,8 +87,9 @@ export default function App() {
           </section>
         ) : (
           <section className="card">
-            <h3>Entrar ou cadastrar</h3>
-            <form>
+            <h3>{recovery ? 'Recuperar senha' : 'Entrar ou cadastrar'}</h3>
+
+            <form onSubmit={recovery ? recuperarSenha : login}>
               <input
                 type="email"
                 placeholder="Seu e-mail"
@@ -72,16 +97,40 @@ export default function App() {
                 onChange={e => setEmail(e.target.value)}
                 required
               />
-              <input
-                type="password"
-                placeholder="Sua senha"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-              />
-              <button onClick={login}>Entrar</button>
-              <button type="button" onClick={cadastro}>Criar conta</button>
+
+              {!recovery && (
+                <input
+                  type="password"
+                  placeholder="Sua senha"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                />
+              )}
+
+              <button type="submit">
+                {recovery ? 'Enviar link de recuperação' : 'Entrar'}
+              </button>
+
+              {!recovery && (
+                <button type="button" onClick={cadastro}>
+                  Criar conta
+                </button>
+              )}
             </form>
+
+            <p>
+              <button
+                type="button"
+                onClick={() => {
+                  setRecovery(!recovery);
+                  setMessage('');
+                }}
+              >
+                {recovery ? 'Voltar ao login' : 'Esqueci minha senha'}
+              </button>
+            </p>
+
             <p>{message}</p>
           </section>
         )}
