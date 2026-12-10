@@ -1,0 +1,94 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: #000000;
+  text-align: center;
+  padding: 35px 20px;
+  border-bottom: 2px solid #c9a227;
+}
+
+.header h1 {
+  color: #d4af37;
+  font-size: 30px;
+  letter-spacing: 3px;
+}
+
+.header p {
+  color: #ffffff;
+  letter-spacing: 5px;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.container h2 {
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.container > p {
+  color: #bbbbbb;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #171717;
+  border: 1px solid #8f7320;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #cccccc;
+  margin-bottom: 20px;
+}
+
+button {
+  background: #d4af37;
+  color: #000000;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f0cf65;
+}
+
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .container {
+    margin: 20px auto;
+  }
+}
